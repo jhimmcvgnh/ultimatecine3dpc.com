@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="./app-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cine Ultimate 3D</title>
+    <meta name="description" content="Sala de cinema 3D interativa para PC com som espacial 5.1 e reprodução local em alta definição." />
+    <meta name="theme-color" content="#07090F" />
+    <style>
+      /* Tela de carregamento minimalista exibida instantaneamente enquanto a sala 3D carrega. */
+      html, body { margin: 0; background: #07090F; }
+      .boot {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        display: grid;
+        place-items: center;
+        text-align: center;
+        color: #e8eaf0;
+        background:
+          radial-gradient(circle at 50% 42%, rgba(29, 78, 216, 0.16), transparent 55%),
+          #07090F;
+        font: 600 15px/1.4 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+        transition: opacity 0.5s ease, transform 0.5s ease;
+      }
+      .boot-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .boot-icon {
+        width: 84px;
+        height: 84px;
+        border-radius: 20px;
+        border: 1px solid rgba(56, 189, 248, 0.28);
+        box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55), 0 0 28px rgba(29, 78, 216, 0.28);
+        margin-bottom: 18px;
+        object-fit: cover;
+      }
+      .boot-title {
+        font-size: 16px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        color: #f1f5f9;
+      }
+      .boot-accent {
+        color: #38BDF8;
+      }
+      .boot small {
+        display: block;
+        margin-top: 6px;
+        font-weight: 400;
+        color: #8a94a8;
+        font-size: 12.5px;
+        letter-spacing: 0.02em;
+      }
+      .boot-bar {
+        display: block;
+        width: 156px;
+        height: 2px;
+        margin: 16px auto 0;
+        border-radius: 2px;
+        background: linear-gradient(90deg, transparent, #1D4ED8, #38BDF8, transparent) 0 0 / 50% 100% no-repeat, #151b29;
+        animation: boot-sweep 1.15s ease-in-out infinite;
+      }
+      .boot-done {
+        opacity: 0;
+        transform: scale(1.03);
+        pointer-events: none;
+      }
+      @keyframes boot-sweep {
+        from { background-position: -78px 0, 0 0; }
+        to { background-position: 156px 0, 0 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .boot-bar { animation: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <div class="boot">
+        <div class="boot-card">
+          <img class="boot-icon" src="./app-icon.png" alt="Cine Ultimate 3D" width="84" height="84" />
+          <div class="boot-title">CINE ULTIMATE <span class="boot-accent">3D</span></div>
+          <small>Preparando a sala de cinema…</small>
+          <span class="boot-bar"></span>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
